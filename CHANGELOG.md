@@ -4,6 +4,20 @@ All notable changes to this project are documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## Unreleased
+
+### Added
+
+- **`answer_ticket_solution(ticket_id, *, accepted, content)`** on both
+  clients. It accepts or refuses a ticket's waiting solution through GLPI's
+  approval form: one legacy v1 `POST ITILFollowup` with `add_close` or
+  `add_reopen`. GLPI adds a public followup holding `content` (Markdown,
+  rendered like any followup body) and records the answer on the solution;
+  an acceptance closes the ticket and a refusal takes it out of *Solved*.
+  It returns the followup id, and needs the v1 session (`RuntimeError`
+  without one). The v2 routes cannot do this: patching a solution's status
+  changes that field only.
+
 ## 0.6.12 — 2026-11-23
 
 Pending reasons, a setting that turns the automatic retries off, a typed error

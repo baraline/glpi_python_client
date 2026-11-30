@@ -58,7 +58,8 @@ call `client.close()` (or `await client.close()`) when finished.
    `list_item_plugin_field_rows`, `create_item_plugin_field_row`,
    `update_item_plugin_field_row`); ticket pending-reason items
    (`get_ticket_pending_reason`, `set_ticket_pending_reason`,
-   `clear_ticket_pending_reason`); KB category writes
+   `clear_ticket_pending_reason`); answering a waiting solution
+   (`answer_ticket_solution`); KB category writes
    (`set_kb_article_categories`, and `PostKBArticle.categories` /
    `PatchKBArticle.categories` passed to `create_kb_article` /
    `update_kb_article`); and actor-based statistics

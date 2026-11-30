@@ -28,6 +28,7 @@ The ticket timeline is exposed by four resource families under `/Assistance/Tick
 
    All four return `None`. `PatchFollowup`, `PatchTicketTask`, `PatchSolution` and `PatchTimelineDocument` are exported from `glpi_python_client`. Each *subclasses* its `Post*` counterpart and declares exactly the same fields, every one optional, so build one with only the fields you intend to change. The subclassing runs Patch-from-Post, which means a `Patch*` is accepted where a `Post*` is annotated but **not** the other way round: handing a `PostFollowup` to `update_ticket_followup` is a mypy error, so write the `Patch*` name.
 6. Delete with `delete_ticket_followup`, `delete_ticket_task`, `delete_ticket_solution`, or `unlink_ticket_timeline_document`. Pass `force=True` to permanently delete instead of moving to the trash.
+7. Answer a waiting solution as a requester would with `answer_ticket_solution(ticket_id, accepted=..., content=...)`. It sends GLPI's approval form through the legacy v1 API (`POST ITILFollowup` with `add_close` or `add_reopen`), so it needs the v1 session. GLPI adds a public followup holding the text and records the answer on the solution: an acceptance closes the ticket, a refusal takes it out of *Solved*. It returns the followup id. Patching `PatchSolution.status` through v2 changes that field only -- the ticket stays solved, no approver is set, no followup is added -- so do not use it to answer a solution.
 
 ## Examples
 
