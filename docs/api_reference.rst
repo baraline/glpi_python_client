@@ -245,6 +245,9 @@ Ticket Timeline — Tasks
 Ticket Timeline — Solutions
 ---------------------------
 
+Besides the CRUD methods, ``answer_ticket_solution`` accepts or refuses a
+waiting solution through GLPI's legacy v1 approval form.
+
 .. autoclass:: GetSolution
    :members:
    :undoc-members:

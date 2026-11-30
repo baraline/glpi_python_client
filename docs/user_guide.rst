@@ -502,6 +502,27 @@ Example output::
    transparently for ``list_ticket_followups``, ``list_ticket_tasks``,
    ``list_ticket_solutions``, and ``list_ticket_timeline_documents``.
 
+A waiting solution is answered the way a requester answers it in GLPI:
+``answer_ticket_solution`` sends GLPI's approval form through the legacy v1
+API, so it needs ``v1_base_url`` and ``v1_user_token``. GLPI adds a public
+followup holding the text and records the answer on the solution.
+
+.. code-block:: python
+
+   # Accept: the solution reads ACCEPTED and the ticket is closed.
+   followup_id = client.answer_ticket_solution(
+       ticket_id, accepted=True, content="Works again, thanks."
+   )
+
+   # Refuse: the solution reads REFUSED and the ticket leaves Solved.
+   followup_id = client.answer_ticket_solution(
+       ticket_id, accepted=False, content="Still down after the reboot."
+   )
+
+Patching a solution's ``status`` through v2 changes that field only: the
+ticket stays solved, no approver is set and no followup is added. GLPI's
+form asks a reason for a refusal, so pass a non-empty text.
+
 Team members
 ~~~~~~~~~~~~
 
